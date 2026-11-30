@@ -22,8 +22,6 @@ services:
       - acme:/letsencrypt
     networks:
       - traefik-shared
-      # Temporary: reaches apps still on the old Traefik's network until DEV-170 moves them.
-      - frontend
     logging:
       driver: json-file
       options:
@@ -35,6 +33,4 @@ volumes:
 
 networks:
   traefik-shared:
-    external: true
-  frontend:
     external: true

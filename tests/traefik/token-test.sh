@@ -54,7 +54,7 @@ EOF
 # Its output goes to $T/out.
 run() {
   rm -f "$T/remote-commands"
-  (cd "$repo" && PATH="$T/bin:$PATH" RSYNC_RSH="$T/bin/ssh" SERVER=VANDERBILT \
+  (cd "$repo" && PATH="$T/bin:$PATH" RSYNC_RSH="$T/bin/ssh" SERVER=ALEXANDRIA \
     CF_DNS_API_TOKEN="$1" bash --noprofile --norc -eo pipefail "$T/step.sh") > "$T/out" 2>&1
 }
 

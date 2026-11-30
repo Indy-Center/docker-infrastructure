@@ -21,7 +21,6 @@ jobs:
       - name: Recreate the VPS-side pieces
         run: |
           docker network create traefik-shared
-          docker network create frontend
           echo "CF_DNS_API_TOKEN=ci-dummy-token" > traefik/.env
           # CI has no real Cloudflare token, so the wildcard request always fails here.
           # Point it at Let's Encrypt staging so those failures never count against production.

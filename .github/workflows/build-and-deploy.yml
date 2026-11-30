@@ -21,9 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         # Every server this repository deploys to, by the prefix of its four org settings
-        # (VANDERBILT_HOST and so on; see the README). Add or drop a server here. The
+        # (ALEXANDRIA_HOST and so on; see the README). Add or drop a server here. The
         # runner's server name, in its report and alerts, is the prefix in lower case.
-        server: [VANDERBILT, ALEXANDRIA]
+        server: [ALEXANDRIA]
     concurrency:
       group: deploy-${{ matrix.server }}
       cancel-in-progress: false
@@ -168,7 +168,7 @@ jobs:
           printf '%s\n' "$ALERT_WEBHOOK" | write_secret alert-webhook.url
 
       # ~/backup-runner/server: the name the runner's report, alerts and status ping give
-      # this server, the matrix prefix in lower case (vanderbilt).
+      # this server, the matrix prefix in lower case (alexandria).
       - name: Write the backup runner's server name
         env:
           SERVER: ${{ matrix.server }}
@@ -181,11 +181,8 @@ jobs:
           '
 
       # The status page's "backup finished" ping: its URL and secret beside the other secrets.
-      # Not to the droplet: it closes soon, and a server that has pinged once is alerted on
-      # every morning it doesn't. Skipped until the secret is set; the runner skips the ping
-      # until both files exist.
+      # Skipped until the secret is set; the runner skips the ping until both files exist.
       - name: Write the backup runner's status ping
-        if: matrix.server != 'VANDERBILT'
         env:
           PING_TOKEN: ${{ secrets.INDY_CENTER_BACKUP_RUNNER_STATUS_PING_TOKEN }}
         run: |
@@ -219,10 +216,8 @@ jobs:
 
       # The server's base setup, so an admin can run `sudo bash ~deploy/host/apply.sh --check`
       # against the merged version. The deploy only copies it: it never runs it, since
-      # changing the base system is an admin's job (see host/README.md). Not to the droplet,
-      # which was set up by hand: the runner's report goes by whether ~/host/ is there.
+      # changing the base system is an admin's job (see host/README.md).
       - name: Sync host/ to ~/host/ (never run)
-        if: matrix.server != 'VANDERBILT'
         run: rsync -rlz --delete host/ vps:host/
 
       # Installs the pinned age and rclone into ~/backup-runner/bin (skipped when already

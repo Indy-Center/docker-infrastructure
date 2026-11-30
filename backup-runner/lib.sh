@@ -20,7 +20,7 @@ LOG="$RUNNER_HOME/logs/runner.log"
 STATE="$RUNNER_HOME/state"
 
 # The server this runner is on, as build-and-deploy.yml's server list names it
-# (vanderbilt), so the report, alerts and status ping say where they come from. The
+# (alexandria), so the report, alerts and status ping say where they come from. The
 # deploy writes it; the box's own hostname is whatever the provider set.
 SERVER="$(cat "$RUNNER_HOME/server" 2>/dev/null)"
 SERVER="${SERVER:-unnamed server}"
