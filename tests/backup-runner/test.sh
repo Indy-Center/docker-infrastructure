@@ -536,7 +536,7 @@ EOF
     || fail "report: $(messages report)"
 }
 
-# The droplet predates host/ and the deploy doesn't ship it there.
+# A server the deploy hasn't shipped host/ to yet.
 test_server_without_host_shows_neither_line_and_raises_nothing() {
   app_working cms
   reboot_needed_since 2026-09-01 linux-image-6.8.0-1-generic

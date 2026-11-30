@@ -1,5 +1,5 @@
 # An app's deploy/docker-compose.yml. The app's build-and-deploy workflow rsyncs deploy/ to
-# /home/deploy/apps/<repo name>/ on the Vanderbilt VPS, so the compose project is named after the repo.
+# /home/deploy/apps/<repo name>/ on its server, so the compose project is named after the repo.
 # Renaming the repo renames the project and its volumes; the old volumes stay behind.
 # traefik/whoami stands in for the app so the example runs as-is.
 services:

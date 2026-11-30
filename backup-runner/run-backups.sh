@@ -160,8 +160,8 @@ $detail
 # --- The server's own state ----------------------------------------------------------
 # On a server set up from host/ (decision 0008) the report says when it is waiting on an
 # admin: a reboot that security updates need, which it never does itself, and a merged
-# change to host/ not yet applied. The deploy ships host/ to every such server, so a
-# server without ~/host/ (the droplet, set up by hand) shows neither and raises nothing.
+# change to host/ not yet applied. The deploy ships host/ to every server; until it has,
+# a server without ~/host/ shows neither and raises nothing.
 
 HOST_DIR="${HOST_DIR:-$HOME/host}"
 # Ubuntu writes this when an update needs a reboot, and the package names in .pkgs. It is

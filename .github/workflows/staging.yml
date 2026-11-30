@@ -10,7 +10,7 @@ on:
         description: Server to check, by its settings prefix in capitals, as in build-and-deploy.yml's server list
         type: string
         required: true
-        default: VANDERBILT
+        default: ALEXANDRIA
 
 # One at a time across servers: each run creates the same DNS-01 TXT record.
 concurrency:
