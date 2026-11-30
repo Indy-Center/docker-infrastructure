@@ -103,8 +103,6 @@ Everything lives under the deploy user's home folder because Docker on the dropl
 
 Docker network `traefik-shared` is created once, by hand (`docker network create traefik-shared`). Every compose project, this one included, treats it as `external: true`.
 
-Traefik also joins `frontend`, the network the previous Traefik used, so apps not yet moved to `traefik-shared` stay reachable after cutover. Once nothing is left on `frontend` (DEV-170), it comes out of `traefik/docker-compose.yml`.
-
 ## Dashboard
 
 The dashboard is read-only and listens on the VPS's loopback address only, never on a public port. To open it, tunnel over SSH:
